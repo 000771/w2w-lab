@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W2W Lab, IIT Delhi (Current)</title>
+<meta name="claude:search" content="A redesigned website for an environmental engineering research lab, in a deep teal and white palette with an illustrated electrochemical cell on the home page. Visitors browse research areas, people, publications with search and year filters, projects, teaching, facilities, media and contact details. A modern academic lab homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c21);--alt:light-dark(#e6f4f2,#0c2a31);--ink:light-dark(#0d2226,#e4f1f0);--mute:light-dark(#4d6468,#9fb9bb);--teal:#0b4f5c;--deep:light-dark(#0b4f5c,#0e3a44);--acc:light-dark(#e2531f,#ff7a45);--line:light-dark(#cfe3e0,#1d4048)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,50px);letter-spacing:-.02em}h2{font-size:clamp(24px,3vw,32px);margin-top:1.4em}h3{font-size:18px}
+p{margin:0 0 .6em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.band{padding:56px 0}.band.alt{background:var(--alt)}
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.logo{font:800 22px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none}
+.logo span{font:500 13px Inter,sans-serif;opacity:.8}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav a:hover,nav a[aria-current]{background:rgba(255,255,255,.14)}
+#menubtn{display:none;margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;min-height:44px;padding:0 14px;font:600 15px Inter}
+@media(max-width:900px){#menubtn{display:block}nav{display:none;position:absolute;top:64px;left:0;right:0;background:var(--deep);flex-direction:column;padding:8px 16px 16px}body.menu nav{display:flex}}
+.hero{background:var(--deep);color:#fff;padding:40px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;align-items:end}
+.hero h1{font-size:clamp(38px,6vw,64px);margin-bottom:.3em}
+.hero h1 em{font-style:normal;color:#ffb08a}
+.hero p.lede{font-size:18px;max-width:34em;color:#d9f2f0}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 48px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;margin:4px 8px 4px 0}
+.btn.ghost{background:transparent;border:1.5px solid rgba(255,255,255,.6)}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.hero .cta{margin-bottom:8px}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-bottom:1px solid var(--line)}
+.stats div{padding:28px 20px;border-right:1px solid var(--line)}.stats div:last-child{border:0}
+.stats b{display:block;font:800 clamp(28px,4vw,40px) Sora,sans-serif;color:var(--acc)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(2){border-right:0}}
+.lede{font-size:18px;color:var(--mute);max-width:46em}
+.areas{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:a}
+.areas li{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
+.band.alt .areas li{background:var(--bg)}
+.areas li::before{counter-increment:a;content:"";display:block;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#7fd3c9,var(--teal));margin-bottom:14px}
+.areas p{color:var(--mute);font-size:15px}
+.tiles{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tiles li{background:var(--bg);border-radius:12px;padding:16px 18px;font-weight:500}
+.books,.alumni,.media,.rprojects,.instruments,.species{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.books li,.alumni li,.media li,.rprojects li,.instruments li,.species li{border:1px solid var(--line);border-radius:14px;padding:20px;background:var(--bg)}
+.btitle{font:700 17px/1.3 Sora,sans-serif}.pvenue{color:var(--mute);font-size:14.5px}
+.editorial{list-style:none;padding:0;display:grid;gap:10px}
+.editorial li{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line)}
+.erole{font-weight:600;color:var(--acc)}
+@media(max-width:700px){.editorial li{grid-template-columns:1fr;gap:2px}}
+.note{color:var(--mute);font-size:14.5px}
+.pi-card{display:grid;grid-template-columns:140px minmax(0,1fr);gap:28px;background:var(--alt);border-radius:20px;padding:28px;margin-bottom:12px}
+@media(max-width:700px){.pi-card{grid-template-columns:1fr}}
+.avatar{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:700 18px Sora,sans-serif;flex:none}
+.avatar.big{width:140px;height:140px;font-size:44px}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+@media(max-width:420px){.people{grid-template-columns:1fr}}
+.person{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;border:1px solid var(--line);border-radius:16px;padding:20px}
+.role{color:var(--acc);font-weight:600;font-size:14.5px}.interest{font-size:15px}.edu{color:var(--mute);font-size:14px}
+.plinks{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;align-items:center}
+.mail{color:var(--mute);overflow-wrap:anywhere}
+.counts{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 20px}
+.counts p{background:var(--alt);border-radius:12px;padding:14px 18px;margin:0}.counts b{font:800 26px Sora,sans-serif;color:var(--acc);margin-right:6px}
+.controls{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+input[type=search]{font:16px Inter;min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);max-width:560px;width:100%}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 15px Inter;cursor:pointer}
+.chips button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.pubs{list-style:none;padding:0;margin:0}
+.pub{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.yr{font:700 15px Sora,sans-serif;color:var(--teal)}
+:root[data-theme=dark] .yr{color:#7fd3c9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr{color:#7fd3c9}}
+.ptitle{font-weight:600;font-size:16.5px;line-height:1.4}.ptitle a{text-decoration:none}.ptitle a:hover{text-decoration:underline}
+.pauth{font-size:14.5px;color:var(--mute)}.metric{font-style:normal;font-size:12.5px;background:var(--alt);padding:2px 8px;border-radius:99px;margin-left:6px;white-space:nowrap}
+.status{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:8px}
+.status.ongoing{background:var(--acc);color:#fff}.status.completed{background:var(--alt);color:var(--mute)}
+.cprojects{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cprojects li{border:1px solid var(--line);border-radius:12px;padding:16px}.ctitle{font-weight:500}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.courses{list-style:none;padding:0}.courses li{padding:14px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500}
+.code{display:inline-block;min-width:76px;font:700 14px Sora,sans-serif;color:var(--acc)}
+.tools{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.tools li a{display:block;padding:16px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-weight:500;text-decoration:none}
+.tools li a:hover{border-color:var(--acc)}
+.make{color:var(--acc);font-weight:600;font-size:14px}
+.outlet{font-size:13px;font-weight:600;color:var(--acc)}
+.videos{padding-left:20px}
+.openings{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.openings li{background:var(--deep);color:#fff;border-radius:16px;padding:24px;font-size:18px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+@media(max-width:800px){.split{grid-template-columns:1fr}}
+.recent{list-style:none;padding:0;margin:0}
+footer{background:var(--deep);color:#d6ecea;padding:40px 0;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+footer b{color:#fff;font-family:Sora}
+.empty{padding:20px 0;color:var(--mute)}
+@media(prefers-reduced-motion:no-preference){.bub{animation:rise 4s linear infinite}.bub:nth-child(2n){animation-delay:-1.3s}.bub:nth-child(3n){animation-delay:-2.6s}@keyframes rise{from{transform:translateY(0);opacity:.9}to{transform:translateY(-120px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#home">W2W <span>Waste to Wealth Lab · IIT Delhi</span></a>
+  <button id="menubtn" aria-label="Menu">Menu</button>
+  <nav aria-label="Main">
+    <a href="#research">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#teaching">Teaching</a><a href="#resources">Facilities</a><a href="#news">Media</a><a href="#contact">Contact</a>
+  </nav>
+</div></header>
+<main id="main"><p class="wrap" style="padding:40px 20px">Loading the W2W Lab site…</p></main>
+<footer><div class="wrap">
+  <div><b>W2W · Waste to Wealth Lab</b><p>Department of Civil & Environmental Engineering, Indian Institute of Technology Delhi</p></div>
+  <div><b>Visit</b><p>Room-305, Block-V, IIT Delhi, Hauz Khas, New Delhi-110016, India</p></div>
+  <div><b>Contact</b><p>Office: 011 2654 8732<br>dassovik@iitd.ac.in</p></div>
+</div></footer>
+<script src="data.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const {esc,a,pubItem,D}=W2WUtil;
+const cell=`<svg viewBox="0 0 520 380" role="img" aria-label="Illustration of a microbial electrolysis cell: wastewater enters, microbes on the anode release electrons, hydrogen bubbles form at the cathode and clean water leaves">
+ <rect x="40" y="90" width="440" height="290" rx="18" fill="#0e6474"/>
+ <rect x="40" y="170" width="440" height="210" fill="#2a8f96" opacity=".55"/>
+ <path d="M40 170 Q110 158 180 170 T320 170 T480 170" fill="none" stroke="#9de0d8" stroke-width="3"/>
+ <rect x="252" y="110" width="16" height="270" fill="#d9f2f0" opacity=".7"/>
+ <text x="260" y="104" text-anchor="middle" fill="#d9f2f0" font-family="Inter" font-size="13">membrane</text>
+ <rect x="110" y="120" width="34" height="240" rx="6" fill="#1b1f22"/>
+ <rect x="376" y="120" width="34" height="240" rx="6" fill="#b8c4c6"/>
+ <text x="127" y="380" text-anchor="middle" fill="#fff" font-family="Inter" font-size="14" dy="-6">anode</text>
+ <text x="393" y="380" text-anchor="middle" fill="#d9f2f0" font-family="Inter" font-size="14" dy="-6">cathode</text>
+ <g fill="#ffb08a">${[200,230,260,290,320].map((y,i)=>`<ellipse cx="${102+(i%2)*48}" cy="${y}" rx="7" ry="4"/>`).join("")}</g>
+ <text x="70" y="160" fill="#ffd2bd" font-family="Inter" font-size="13">microbes</text>
+ <path d="M127 120 V40 H393 V120" fill="none" stroke="#ffb08a" stroke-width="4"/>
+ <circle cx="260" cy="40" r="20" fill="#e2531f"/><text x="260" y="46" text-anchor="middle" fill="#fff" font-family="Sora" font-weight="700" font-size="16">e⁻</text>
+ <path d="M175 40 l14 -7 v14z M330 40 l14 -7 v14z" fill="#ffb08a"/>
+ <g fill="#ffffff">${[[420,300],[430,260],[415,220],[440,330],[425,190],[438,240]].map(([x,y])=>`<circle class="bub" cx="${x}" cy="${y}" r="${5+(x%3)}" opacity=".9"/>`).join("")}</g>
+ <text x="452" y="150" fill="#fff" font-family="Sora" font-weight="700" font-size="20">H₂</text>
+ <text x="0" y="80" fill="#d9f2f0" font-family="Inter" font-size="13">wastewater in</text>
+ <text x="520" y="80" text-anchor="end" fill="#d9f2f0" font-family="Inter" font-size="13">clean water out</text>
+</svg>`;
+const home=()=>`
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Turning waste into <em>wealth</em></h1>
+    <p class="lede">The W2W Lab at IIT Delhi builds electrochemical and bio-electrochemical systems that clean wastewater, remove emerging contaminants and recover green hydrogen and valuable resources.</p>
+    <div class="cta"><a class="btn" href="#research">Explore our research</a><a class="btn ghost" href="#contact">Join the lab</a></div>
+  </div>
+  ${cell}
+</div></section>
+<div class="wrap stats">${D.pi.stats.map(([n,l])=>`<div><b>${esc(n)}</b>${esc(l)}</div>`).join("")}</div>
+<section class="band"><div class="wrap">
+  <h2 style="margin-top:0">What we work on</h2>
+  <ol class="areas">${D.research.map(([t,d])=>`<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
+</div></section>
+<section class="band alt"><div class="wrap split">
+  <div>
+    <h2 style="margin-top:0">Led by ${esc(D.pi.short)}</h2>
+    <p class="role">${esc(D.pi.role)}, ${esc(D.pi.dept)}, ${esc(D.pi.inst)}</p>
+    <p>${esc(D.pi.bio[0])}</p><p>${esc(D.pi.bio[1])}</p>
+    <p class="plinks"><a class="btn" href="#people">Meet the team</a>${a(D.pi.cv,"Full CV")}${D.pi.profiles.slice(0,3).map(([t,u])=>a(u,t)).join("")}</p>
+  </div>
+  <div>
+    <h2 style="margin-top:0">Recent publications</h2>
+    <ol class="recent pubs">${D.pubs.slice(0,4).map(pubItem).join("")}</ol>
+    <p><a href="#publications">All publications</a></p>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2 style="margin-top:0">Join us</h2>
+  <ul class="openings">${D.contact.openings.map(o=>`<li><p>${esc(o[0])}</p>${a(o[2],o[1],"btn")}</li>`).join("")}</ul>
+</div></section>`;
+W2WSite({home});
+}
+</script>
+</body>
+</html>
