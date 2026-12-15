@@ -7,7 +7,7 @@
 
   const person = (p, kind) => `
     <article class="person ${kind}">
-      <div class="avatar" aria-hidden="true">${esc(p.n.split(" ").map(w => w[0]).slice(0, 2).join(""))}</div>
+      ${p.img ? `<img class="avatar" src="${esc(p.img)}" alt="Photo of ${esc(p.n)}" loading="lazy">` : `<div class="avatar" aria-hidden="true">${esc(p.n.split(" ").map(w => w[0]).slice(0, 2).join(""))}</div>`}
       <div>
         <h3>${esc(p.n)}</h3>
         <p class="role">${esc(p.d)}${p.y ? ` · ${esc(p.y)}` : ""}</p>
@@ -39,10 +39,11 @@
       <h1>Research</h1>
       <p class="lede">We develop electrochemical and bio-electrochemical technologies that treat waste streams while recovering something of value: clean water, green hydrogen, chemicals and materials.</p>
       <ol class="areas">${D.research.map(([t, d]) => `<li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("")}</ol>
+      ${D.researchImg ? `<img class="wide" src="${esc(D.researchImg)}" alt="Diagram of the lab's research: waste streams treated by electrochemistry for removal of emerging contaminants and resource recovery" loading="lazy">` : ""}
     </div></section>
     <section class="band alt"><div class="wrap">
       <h2>Notable projects</h2>
-      <ul class="tiles">${D.notable.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <ul class="tiles">${D.notable.map((t, k) => { const ph = (D.notablePhotos || {})[k] || []; return `<li class="${ph.length ? "hasph" : ""}">${ph.length ? `<div class="strip">${ph.map(u => `<img src="${esc(u)}" alt="Photo: ${esc(t)}" loading="lazy">`).join("")}</div>` : ""}<p>${esc(t)}</p></li>`; }).join("")}</ul>
     </div></section>
     <section class="band"><div class="wrap">
       <h2>Books</h2>
@@ -58,7 +59,7 @@
     <section class="band"><div class="wrap">
       <h1>People</h1>
       <article class="pi-card">
-        <div class="avatar big" aria-hidden="true">SD</div>
+        ${D.pi.img ? `<img class="avatar big" src="${esc(D.pi.img)}" alt="Photo of ${esc(D.pi.short)}">` : `<div class="avatar big" aria-hidden="true">SD</div>`}
         <div>
           <h2>${esc(D.pi.name)}</h2>
           <p class="role">${esc(D.pi.role)}, ${esc(D.pi.dept)}, ${esc(D.pi.inst)}</p>
@@ -73,7 +74,7 @@
     </div></section>
     <section class="band alt"><div class="wrap">
       <h2>Alumni</h2>
-      <ul class="alumni">${D.alumni.map(x => `<li><h3>${esc(x[0])}</h3><p>${esc(x[1])}, ${esc(x[2])}</p><p class="pvenue">At IIT Delhi: ${esc(x[3])}</p></li>`).join("")}</ul>
+      <ul class="alumni">${D.alumni.map(x => `<li>${x[4] ? `<img class="avatar" src="${esc(x[4])}" alt="Photo of ${esc(x[0])}" loading="lazy">` : ""}<h3>${esc(x[0])}</h3><p>${esc(x[1])}, ${esc(x[2])}</p><p class="pvenue">At IIT Delhi: ${esc(x[3])}</p></li>`).join("")}</ul>
     </div></section>`;
 
   V.publications = () => {
@@ -163,11 +164,11 @@
     <section class="band"><div class="wrap">
       <h1>Facilities</h1>
       <h2>Instruments</h2>
-      <ul class="instruments">${D.instruments.map(i => `<li><h3>${esc(i[0])}</h3><p class="make">${esc(i[1])}</p><p>${esc(i[2])}</p></li>`).join("")}</ul>
+      <ul class="instruments">${D.instruments.map(i => `<li>${i[3] ? `<img class="ph" src="${esc(i[3])}" alt="${esc(i[0])}" loading="lazy">` : ""}<h3>${esc(i[0])}</h3><p class="make">${esc(i[1])}</p><p>${esc(i[2])}</p></li>`).join("")}</ul>
     </div></section>
     <section class="band alt"><div class="wrap">
       <h2>Laboratory repository of micro and macro species</h2>
-      <ul class="species">${D.species.map(s => `<li><h3><i>${esc(s[0])}</i></h3><p class="make">${esc(s[1])}</p><p><b>Source:</b> ${esc(s[2])}</p><p><b>Applications:</b> ${esc(s[3])}</p></li>`).join("")}</ul>
+      <ul class="species">${D.species.map(s => `<li>${s[4] ? `<img class="ph wide-ph" src="${esc(s[4])}" alt="${esc(s[0])}" loading="lazy">` : ""}<h3><i>${esc(s[0])}</i></h3><p class="make">${esc(s[1])}</p><p><b>Source:</b> ${esc(s[2])}</p><p><b>Applications:</b> ${esc(s[3])}</p></li>`).join("")}</ul>
     </div></section>
     <section class="band"><div class="wrap">
       <h2>Useful links</h2>
@@ -178,6 +179,7 @@
     <section class="band"><div class="wrap">
       <h1>Media coverage</h1>
       <ul class="media">${D.media.map(m => `<li><p class="outlet">${esc(m[2])}</p><h3>${a(m[3], m[0])}</h3><p>${esc(m[1])}</p></li>`).join("")}</ul>
+      ${D.mediaPhotos ? `<h2>In pictures</h2><div class="gallery">${D.mediaPhotos.map(u => `<img src="${esc(u)}" alt="Media coverage and recognition photo" loading="lazy">`).join("")}</div>` : ""}
       <h2>Videos</h2>
       <ul class="videos">${D.videos.map((v, i) => `<li>${a("https://www.youtube.com/watch?v=" + v, "Watch video " + (i + 1) + " on YouTube")}</li>`).join("")}<li>${a(D.contact.youtube, "W2W Lab YouTube channel")}</li></ul>
     </div></section>`;

@@ -374,3 +374,20 @@ window.W2W = {
     ["Manuscript Checker, built by alumnus Prof Anil (NIT Warangal)", "https://anilkdhanda18.github.io/manuscriptchecker/"]
   ]
 };
+
+// ---- Photos (files in the images/ folder). To change a photo, replace the file with the same name. ----
+(function (D) {
+  D.logo = "images/logo.jpg";
+  D.pi.img = "images/pi.jpg";
+  D.researchImg = "images/research-diagram.jpg";
+  const slug = s => s.toLowerCase().replace(/[^a-z]+/g, "-").replace(/(^-|-$)/g, "");
+  ["postdoc", "phd", "mtech", "staff"].forEach(g => D.team[g].forEach(p => p.img = "images/team/" + slug(p.n) + ".jpg"));
+  D.alumni.forEach(a => a[4] = "images/alumni/" + slug(a[0]) + ".jpg");
+  const inst = ["GC/MS", "Data logger", "DC power supply", "Autolab", "Autolab Booster", "Handheld pH meter", "Multimeter", "Water quality analyzer", "CVD tube furnace", "Microscope", "Zetasizer", "FTIR spectrometer", "Vacuum oven", "Microscope with DP28 colour camera", "Celfrost fridge FKG 1000S"];
+  D.instruments.forEach(i => { const k = inst.indexOf(i[0]); if (k >= 0) i[3] = "images/instruments/" + String(k).padStart(2, "0") + ".jpg"; });
+  const sp = { 0: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1 }; // Bacillus subtilis photo could not be copied
+  D.species.forEach((s, k) => { if (sp[k]) s[4] = "images/species/" + String(k).padStart(2, "0") + ".jpg"; });
+  D.notablePhotos = { 0: ["00", "01"], 1: ["03", "04", "05", "06"], 2: ["07", "10"], 3: ["12", "13", "14", "15"], 4: ["16", "17", "18", "19"], 5: ["21"], 6: ["24"], 7: ["28"], 8: ["31"], 11: ["39"] };
+  Object.keys(D.notablePhotos).forEach(k => D.notablePhotos[k] = D.notablePhotos[k].map(i => "images/projects/p" + String(k).padStart(2, "0") + "-" + i + ".jpg"));
+  D.mediaPhotos = ["images/media/00.jpg", "images/media/01.jpg", "images/media/02.jpg"];
+})(window.W2W);
